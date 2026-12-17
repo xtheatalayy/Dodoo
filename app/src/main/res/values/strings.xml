@@ -1,0 +1,243 @@
+<resources>
+    <string name="app_name">Fıstığım</string>
+
+    <!-- Tabs -->
+    <string name="tab_watch">İzle</string>
+    <string name="tab_chat">Sohbet 3B</string>
+    <string name="tab_mood">Duygu</string>
+    <string name="tab_location">Konum</string>
+
+    <!-- Auth -->
+    <string name="auth_subtitle">İkimiz için özel sinema, 3 boyutlu sohbet, sesli arama, anlık duygu ve canlı konum alanı.</string>
+    <string name="auth_pill_watch">Birlikte İzle</string>
+    <string name="auth_pill_chat">3B Sohbet &amp; Ses</string>
+    <string name="auth_pill_live">Duygu &amp; Konum</string>
+    <string name="auth_sign_in_google">Google ile Giriş Yap</string>
+    <string name="auth_signing_in">Giriş yapılıyor…</string>
+    <string name="auth_privacy_note">Odan yalnızca senin ve davet kodunu paylaştığın kişinin erişimine açıktır.</string>
+    <string name="auth_error_no_activity">Google ile giriş başlatılamadı. Lütfen tekrar dene.</string>
+    <string name="auth_error_config">Google ile giriş yapılandırması bulunamadı.</string>
+    <string name="auth_error_credential">Beklenmeyen kimlik bilgisi alındı.</string>
+    <string name="auth_error_failed">Giriş yapılamadı. Lütfen tekrar dene.</string>
+    <string name="auth_tab_google">Google Hesabı</string>
+    <string name="auth_tab_guest">Misafir Girişi</string>
+    <string name="auth_google_desc">Google hesabınla giriş yaparak partnerinle özel oda kur, senkronize izle ve sesli konuş.</string>
+    <string name="auth_guest_desc">Hesap oluşturmadan hemen gir ve uygulamayı bu cihazda dene.</string>
+    <string name="auth_guest_name_label">Görünecek İsmin (İsteğe bağlı)</string>
+    <string name="auth_guest_name_default">Misafir</string>
+    <string name="auth_guest_continue">Misafir Olarak Devam Et</string>
+    <string name="auth_guest_note">Misafir oturumu yalnızca bu cihazda geçicidir. Partner eşleştirme, sesli arama ve canlı paylaşım için istediğin zaman Google ile giriş yapabilirsin.</string>
+    <string name="auth_welcome_title">Hoş Geldin</string>
+    <string name="auth_welcome_hint">Devam etmek için giriş yöntemini seç.</string>
+    <string name="auth_web_badge">Web &amp; Mobil Giriş</string>
+    <string name="auth_couple_tag">Doğanay &amp; Nur</string>
+    <string name="auth_theme_to_light">Beyaz temaya geç</string>
+    <string name="auth_theme_to_dark">Siyah temaya geç</string>
+    <string name="auth_theme_light_short">Beyaz</string>
+    <string name="auth_theme_dark_short">Siyah</string>
+
+    <!-- Guest Mode -->
+    <string name="guest_badge">Misafir</string>
+    <string name="guest_banner_text">Misafir modu · Veriler bu cihazda</string>
+    <string name="guest_banner_action">Google ile Giriş</string>
+    <string name="guest_room_title">Fıstığım · Misafir</string>
+    <string name="guest_status_subtitle">Yerel deneme oturumu</string>
+    <string name="guest_settings_card_title">Misafir Oturumu</string>
+    <string name="guest_settings_card_body">Partnerinle özel oda kurmak, davet kodu almak, senkronize izlemek ve sesli konuşmak için Google hesabınla bağlan.</string>
+    <string name="guest_exit_button">Çıkış Yap</string>
+    <string name="guest_call_requires_google">Sesli arama için Google hesabınla giriş yapmalısın.</string>
+    <string name="guest_sign_in_action">Giriş Yap</string>
+    <string name="guest_location_toggle">Kendi Konumumu Göster</string>
+    <string name="guest_location_subtitle">Yalnızca bu cihazda görünür; kimseyle paylaşılmaz.</string>
+    <string name="guest_location_active_badge">Konumun yalnızca bu cihazda gösteriliyor</string>
+    <string name="guest_location_idle_badge">Konum gösterimi kapalı</string>
+    <string name="guest_location_partner_hint">Partnerle paylaşım için Google girişi gerekir</string>
+
+    <!-- Pairing -->
+    <string name="pairing_title">Özel Alanımızı Kur</string>
+    <string name="pairing_subtitle">İsmini ve çizimdeki avatarını seç, ardından yeni bir oda oluştur ya da sevgilinin kodunu gir.</string>
+    <string name="pairing_name_label">Görünecek İsmin</string>
+    <string name="pairing_name_placeholder">Örn. Doğanay veya Nur</string>
+    <string name="pairing_avatar_label">Çizimdeki Avatarın</string>
+    <string name="pairing_avatar_a">Doğanay</string>
+    <string name="pairing_avatar_b">Nur</string>
+    <string name="pairing_avatar_couple">İkimiz</string>
+    <string name="pairing_create_button">Özel Odamızı Oluştur</string>
+    <string name="pairing_or_divider">veya</string>
+    <string name="pairing_code_label">8 Haneli Davet Kodu</string>
+    <string name="pairing_code_placeholder">Örn. FST8K3M9</string>
+    <string name="pairing_join_button">Koda Katıl</string>
+    <string name="pairing_sign_out">Çıkış Yap</string>
+
+    <!-- Common / Room -->
+    <string name="room_waiting_partner">Partnerin bekleniyor · Kod:</string>
+    <string name="room_partner_connected">Bağlı</string>
+    <string name="room_partner_offline">Çevrimdışı</string>
+    <string name="room_partner_default">Fıstığım</string>
+    <string name="room_me_default">Ben</string>
+    <string name="room_copy_code">Kodu Kopyala</string>
+    <string name="room_code_copied">Davet kodu kopyalandı</string>
+    <string name="room_settings_title">Oda &amp; Profil Ayarları</string>
+    <string name="room_invite_section">Özel Davet Kodu</string>
+    <string name="room_invite_hint">Bu kodu yalnızca sevgilinle paylaş. Oda en fazla 2 kişiliktir.</string>
+    <string name="room_theme_label">Siyah Tema</string>
+    <string name="room_theme_subtitle">Siyah veya beyaz sayfa görünümü</string>
+    <string name="room_save_profile">Profili Kaydet</string>
+    <string name="room_leave_button">Odadan Ayrıl</string>
+    <string name="room_leave_confirm_title">Odadan ayrılmak istiyor musun?</string>
+    <string name="room_leave_confirm_body">Ayrıldığında konum paylaşımın durdurulur ve yeni bir oda kurabilir veya başka bir koda katılabilirsin.</string>
+    <string name="room_cancel">Vazgeç</string>
+    <string name="room_confirm_leave">Ayrıl</string>
+    <string name="room_sign_out">Hesaptan Çık</string>
+    <string name="room_retry">Tekrar Dene</string>
+    <string name="loading_message">Odanız hazırlanıyor…</string>
+
+    <!-- Watch Together -->
+    <string name="watch_title">Birlikte İzle</string>
+    <string name="watch_change_video">Video Değiştir</string>
+    <string name="watch_empty_title">Henüz bir film veya video seçilmedi</string>
+    <string name="watch_empty_subtitle">YouTube, Vimeo, Dailymotion, Twitch veya doğrudan video bağlantısı yapıştırın, aynı anda izleyin.</string>
+    <string name="watch_pick_video">Bağlantı Ekle</string>
+    <string name="watch_dialog_title">Film / Video Bağlantısı</string>
+    <string name="watch_url_label">Video veya Platform URL (https://)</string>
+    <string name="watch_url_placeholder">https://www.youtube.com/watch?v=…</string>
+    <string name="watch_video_title_label">Başlık (İsteğe bağlı)</string>
+    <string name="watch_video_title_placeholder">Örn. Akşam Filmimiz</string>
+    <string name="watch_platform_hint">YouTube, Vimeo, Dailymotion ve doğrudan MP4/WebM/HLS videoları tam senkronize; Twitch ve diğer HTTPS siteler birlikte açılır.</string>
+    <string name="watch_start_together">Birlikte Başlat</string>
+    <string name="watch_add_to_queue">Sıraya Ekle</string>
+    <string name="watch_paste_url">Panodan yapıştır</string>
+    <string name="watch_quick_picks">Hızlı Öneriler &amp; Platformlar</string>
+    <string name="watch_sync_playing">Senkronize Oynuyor</string>
+    <string name="watch_sync_paused">Duraklatıldı</string>
+    <string name="watch_sync_synced">Eşitlendi</string>
+    <string name="watch_sync_syncing">Eşitleniyor…</string>
+    <string name="watch_sync_drifting">Kayma var</string>
+    <string name="watch_sync_buffering">Yükleniyor…</string>
+    <string name="watch_sync_manual">Birlikte Gezinme</string>
+    <string name="watch_sync_now">Eşitle</string>
+    <string name="watch_countdown_button">3-2-1</string>
+    <string name="watch_countdown_cd">3-2-1 ortak geri sayım başlat</string>
+    <string name="watch_countdown_label">Birlikte başlıyor…</string>
+    <string name="watch_open_external">Tarayıcıda Aç</string>
+    <string name="watch_fullscreen">Tam Ekran</string>
+    <string name="watch_exit_fullscreen">Tam Ekrandan Çık</string>
+    <string name="watch_fullscreen_active">Video tam ekranda oynatılıyor</string>
+    <string name="watch_play">Oynat</string>
+    <string name="watch_pause">Duraklat</string>
+    <string name="watch_next">Sonraki video</string>
+    <string name="watch_rewind">10 saniye geri</string>
+    <string name="watch_forward">10 saniye ileri</string>
+    <string name="watch_speed_cd">Oynatma hızı</string>
+    <string name="watch_volume_cd">Video sesi</string>
+    <string name="watch_host_lock_on">Sadece oda sahibi kontrol edebilir</string>
+    <string name="watch_host_lock_off">Herkes kontrol edebilir</string>
+    <string name="watch_host_locked_badge">Kilitli</string>
+    <string name="watch_host_locked_toast">Kontroller şu an oda sahibi tarafından kilitli.</string>
+    <string name="watch_detected_banner_action">Birlikte Aç</string>
+    <string name="watch_detected_banner_title">Senkronize video bulundu</string>
+    <string name="watch_tab_chat">Sohbet</string>
+    <string name="watch_tab_queue">Sıra</string>
+    <string name="watch_tab_discover">Keşfet</string>
+    <string name="watch_queue_title">Ortak İzleme Sırası</string>
+    <string name="watch_queue_empty_title">İzleme sırası henüz boş</string>
+    <string name="watch_queue_empty_subtitle">Sıradaki filmleri veya videoları ekleyin, biri bitince diğeri otomatik başlasın.</string>
+    <string name="watch_queue_added">Video izleme sırasına eklendi</string>
+    <string name="watch_queue_remove_cd">Sıradan kaldır</string>
+    <string name="watch_queue_play_now_cd">Şimdi oynat</string>
+    <string name="watch_instant_feelings">Anlık Duygu Gönder</string>
+    <string name="watch_mini_chat">Oda Sohbeti</string>
+    <string name="watch_mini_chat_empty">Filmi izlerken ilk yorumunu yaz…</string>
+    <string name="watch_open_full_chat">3B Sohbet</string>
+    <string name="watch_insert_timestamp_cd">Video zamanını ekle</string>
+    <string name="watch_invalid_url">Lütfen geçerli ve güvenli (https://) bir video bağlantısı gir.</string>
+    <string name="watch_web_sync_note">Bu platformda sayfa ikinizde aynı anda açılır. Eş zamanlı başlatmak için 3-2-1 sayacını kullanabilirsiniz.</string>
+    <string name="watch_embed_fallback_title">Bu video gömülü oynatmaya kapalı olabilir.</string>
+    <string name="watch_popular_platforms">Popüler Platformlar</string>
+    <string name="watch_voice_idle_hint">İzlerken kesintisiz konuş</string>
+    <string name="watch_voice_headset">Kulaklık</string>
+
+    <!-- 3D Chat & Voice -->
+    <string name="chat_title">3B Konuşma Paneli</string>
+    <string name="chat_mode_3d">3B Sahne</string>
+    <string name="chat_mode_flat">Klasik</string>
+    <string name="chat_sensor_on">Hareket Açık</string>
+    <string name="chat_sensor_off">Hareket</string>
+    <string name="chat_tilt_hint">Sahneyi çevirmek için parmağınla sürükle</string>
+    <string name="chat_input_placeholder">Sevgiline bir şey yaz…</string>
+    <string name="chat_send">Gönder</string>
+    <string name="chat_typing_format">%1$s yazıyor…</string>
+    <string name="chat_delete_title">Mesaj silinsin mi?</string>
+    <string name="chat_delete_body">Bu mesaj her iki ekrandan da kalıcı olarak kaldırılır.</string>
+    <string name="chat_delete_confirm">Sil</string>
+    <string name="chat_empty_title">3B sohbet alanınız hazır</string>
+    <string name="chat_empty_subtitle">İlk mesajını gönder veya hızlı duygu kartlarıyla sevgiline sürpriz yap.</string>
+    <string name="call_start">Sesli Ara</string>
+    <string name="call_ringing_out">Çalıyor…</string>
+    <string name="call_ringing_in">Seni sesli arıyor…</string>
+    <string name="call_connecting">Bağlanıyor…</string>
+    <string name="call_reconnecting">Yeniden bağlanıyor…</string>
+    <string name="call_failed">Bağlantı koptu</string>
+    <string name="call_connected">Sesli Görüşme</string>
+    <string name="call_accept">Kabul Et</string>
+    <string name="call_decline">Reddet</string>
+    <string name="call_hangup">Kapat</string>
+    <string name="call_mute">Sessiz</string>
+    <string name="call_unmute">Mikrofon</string>
+    <string name="call_speaker">Hoparlör</string>
+    <string name="call_mic_needed">Sesli arama için mikrofon izni gerekiyor.</string>
+    <string name="call_waiting_partner">Sesli arama için önce partnerinin odaya katılması gerekiyor.</string>
+
+    <!-- Mood Panel -->
+    <string name="mood_title">Duygu Paneli</string>
+    <string name="mood_subtitle">Şu an ne hissettiğini seç, sevgilinin ekranında anında parlasın.</string>
+    <string name="mood_quick_bursts">Anlık Dokunuş Gönder</string>
+    <string name="mood_pick_section">Şu An Nasıl Hissediyorsun?</string>
+    <string name="mood_intensity_label">Duygu Yoğunluğu</string>
+    <string name="mood_note_label">Kısa bir not bırak (isteğe bağlı)</string>
+    <string name="mood_note_placeholder">Örn. Seni çok özledim, çay demledim…</string>
+    <string name="mood_share_button">Duygumu Paylaş</string>
+    <string name="mood_history_title">Son Duygularımız</string>
+    <string name="mood_history_empty">Henüz paylaşılan bir duygu kaydı yok.</string>
+    <string name="mood_updated_toast">Duygun sevgiline iletildi</string>
+
+    <!-- Live Location -->
+    <string name="location_title">Canlı Konum</string>
+    <string name="location_share_toggle">Canlı Konumumu Paylaş</string>
+    <string name="location_share_subtitle">Yalnızca uygulama açıkken ve sadece partnerinle paylaşılır.</string>
+    <string name="location_permission_needed">Konumunu paylaşmak için konum izni vermelisin.</string>
+    <string name="location_permission_grant">İzin Ver</string>
+    <string name="location_sharing_on">Paylaşılıyor</string>
+    <string name="location_sharing_off">Kapalı</string>
+    <string name="location_waiting_gps">GPS konumu alınıyor…</string>
+    <string name="location_partner_hidden">Partnerin şu an konum paylaşmıyor</string>
+    <string name="location_distance_format">Aranızda %1$s</string>
+    <string name="location_zoom_in">Yakınlaştır</string>
+    <string name="location_zoom_out">Uzaklaştır</string>
+    <string name="location_center_me">Konumuma Git</string>
+    <string name="location_center_both">İkimizi Göster</string>
+    <string name="location_attribution_street">© Esri · OpenStreetMap</string>
+    <string name="location_attribution_satellite">© Esri · Maxar · Earthstar</string>
+    <string name="location_attribution">© Esri · OpenStreetMap</string>
+    <string name="location_you">Sen</string>
+    <string name="location_layers_cd">Harita türünü değiştir</string>
+    <string name="location_layers_title">Harita Türü (HD)</string>
+    <string name="location_layer_standard">Standart</string>
+    <string name="location_layer_satellite">Uydu</string>
+    <string name="location_layer_terrain">Arazi</string>
+    <string name="location_layer_dark">Koyu</string>
+    <string name="location_panel_expand">Detayları göster</string>
+    <string name="location_panel_collapse">Haritayı büyüt</string>
+    <string name="location_hd_badge">HD</string>
+    <string name="location_partner_sharing_format">%1$s konumunu paylaşıyor</string>
+    <string name="location_sharing_disabled_badge">Canlı konum paylaşımı kapalı</string>
+    <string name="location_partner_waiting">Bekleniyor</string>
+    <string name="location_accuracy_format">±%1$d m · %2$s</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_couple_portrait">Çift portresi</string>
+    <string name="cd_open_settings">Oda ayarlarını aç</string>
+    <string name="cd_partner_avatar">Partner avatarı</string>
+    <string name="cd_close">Kapat</string>
+    <string name="cd_copy">Kopyala</string>
+</resources>

@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user settings and couple room membership pointer. No email or phone stored.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "User chosen display name (1-40 chars)." },
+        "avatarChoice": { "type": "string", "enum": ["partner_a", "partner_b", "couple"], "description": "Selected bundled portrait crop." },
+        "coupleId": { "type": "string", "description": "Joined couple room ID, or empty string when unpaired." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "avatarChoice", "coupleId", "createdAt", "updatedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "One-time 8-character invite code mapping to a private 2-person couple room.",
+      "type": "object",
+      "properties": {
+        "coupleId": { "type": "string", "description": "Target couple room document ID." },
+        "creatorId": { "type": "string", "description": "UID of the partner who created the room." },
+        "creatorName": { "type": "string", "description": "Display nickname shown on join preview." },
+        "status": { "type": "string", "enum": ["open", "claimed"], "description": "Whether the invite can still be claimed." },
+        "claimedBy": { "type": "string", "description": "UID of the partner who claimed the invite." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["coupleId", "creatorId", "creatorName", "status", "createdAt", "updatedAt"]
+    },
+    "CoupleRoom": {
+      "title": "CoupleRoom",
+      "description": "Private 2-member shared room for a couple.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "UID of the room creator." },
+        "roomName": { "type": "string", "description": "Custom room title (1-40 chars)." },
+        "inviteCode": { "type": "string", "description": "Associated 8-character uppercase invite code." },
+        "memberUids": { "type": "array", "description": "Strictly 1 to 2 member UIDs." },
+        "memberCount": { "type": "integer", "description": "Current number of members (1 or 2)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["creatorId", "roomName", "inviteCode", "memberUids", "memberCount", "createdAt", "updatedAt"]
+    },
+    "MemberState": {
+      "title": "MemberState",
+      "description": "Per-partner live presence, current mood, and foreground opt-in location inside a couple room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID matching document ID." },
+        "displayName": { "type": "string", "description": "Partner display nickname (1-40 chars)." },
+        "avatarChoice": { "type": "string", "enum": ["partner_a", "partner_b", "couple"], "description": "Selected bundled portrait crop." },
+        "moodKey": { "type": "string", "enum": ["asik", "ozledim", "mutlu", "huzurlu", "heyecanli", "sarilmak", "film_modu", "yorgun", "uzgun", "kizgin"], "description": "Current mood identifier." },
+        "moodIntensity": { "type": "integer", "description": "Mood intensity from 1 to 5." },
+        "moodNote": { "type": "string", "description": "Optional short mood note (0-140 chars)." },
+        "moodUpdatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last mood change." },
+        "sharingLocation": { "type": "boolean", "description": "Whether foreground live location sharing is actively enabled." },
+        "latitude": { "type": "number", "description": "WGS84 latitude (-90 to 90)." },
+        "longitude": { "type": "number", "description": "WGS84 longitude (-180 to 180)." },
+        "accuracyMeters": { "type": "number", "description": "Horizontal accuracy in meters." },
+        "locationUpdatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last GPS update." },
+        "online": { "type": "boolean", "description": "Whether the partner currently has the app open." },
+        "typing": { "type": "boolean", "description": "Whether the partner is currently typing in chat." },
+        "typingUpdatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest typing status update." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "avatarChoice", "moodKey", "moodIntensity", "moodNote", "sharingLocation", "latitude", "longitude", "accuracyMeters", "online", "createdAt", "updatedAt"]
+    },
+    "WatchState": {
+      "title": "WatchState",
+      "description": "Synchronized watch-together playback state (document ID: watch).",
+      "type": "object",
+      "properties": {
+        "docType": { "type": "string", "enum": ["watch"], "description": "Discriminator for watch state document." },
+        "videoUrl": { "type": "string", "description": "HTTPS URL for YouTube, Vimeo, Dailymotion, Twitch, direct media, or web video." },
+        "videoTitle": { "type": "string", "description": "Display title for current video." },
+        "platform": { "type": "string", "enum": ["youtube", "vimeo", "dailymotion", "twitch", "direct", "web"], "description": "Detected video platform." },
+        "playing": { "type": "boolean", "description": "Whether playback is currently playing." },
+        "buffering": { "type": "boolean", "description": "Whether the updating partner's player is currently buffering." },
+        "positionMs": { "type": "integer", "description": "Playback position in milliseconds at updatedAt." },
+        "durationMs": { "type": "integer", "description": "Known media duration in milliseconds (0 if live or unknown)." },
+        "playbackRate": { "type": "number", "description": "Playback speed multiplier (0.25 to 2.0)." },
+        "revision": { "type": "integer", "description": "Monotonic counter incremented on every intentional sync update." },
+        "hostOnlyControl": { "type": "boolean", "description": "When true, only the couple room creator may change playback state." },
+        "countdownStartedAt": { "type": "string", "format": "date-time", "description": "Optional server timestamp when a 3-2-1 synchronized start countdown began." },
+        "updatedBy": { "type": "string", "description": "UID of partner who triggered the latest sync update." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["docType", "videoUrl", "videoTitle", "platform", "playing", "positionMs", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "WatchQueueItem": {
+      "title": "WatchQueueItem",
+      "description": "Shared upcoming video queued inside the couple's media watch room.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized list of 1-2 couple member UIDs for secure listing." },
+        "addedBy": { "type": "string", "description": "UID of the partner who added the video to the queue." },
+        "videoUrl": { "type": "string", "description": "Validated HTTPS URL of the queued video." },
+        "videoTitle": { "type": "string", "description": "Display title of the queued video (1-160 chars)." },
+        "platform": { "type": "string", "enum": ["youtube", "vimeo", "dailymotion", "twitch", "direct", "web"], "description": "Detected video platform." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on queue insertion." }
+      },
+      "required": ["memberUids", "addedBy", "videoUrl", "videoTitle", "platform", "createdAt"]
+    },
+    "CallState": {
+      "title": "CallState",
+      "description": "WebRTC voice call signaling state (document ID: call).",
+      "type": "object",
+      "properties": {
+        "docType": { "type": "string", "enum": ["call"], "description": "Discriminator for call state document." },
+        "callSessionId": { "type": "string", "description": "Unique identifier for the current call attempt." },
+        "callerId": { "type": "string", "description": "UID of the partner who placed the call." },
+        "status": { "type": "string", "enum": ["idle", "ringing", "connected", "ended"], "description": "Call lifecycle state." },
+        "offerSdp": { "type": "string", "description": "WebRTC SDP offer string." },
+        "answerSdp": { "type": "string", "description": "WebRTC SDP answer string." },
+        "updatedBy": { "type": "string", "description": "UID of partner who last updated call state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["docType", "callSessionId", "callerId", "status", "offerSdp", "answerSdp", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Chat or instant emotion card rendered in the 3D conversation panel.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized list of 1-2 couple member UIDs for secure listing." },
+        "senderId": { "type": "string", "description": "UID of message sender." },
+        "text": { "type": "string", "description": "Message body (1-1000 chars)." },
+        "kind": { "type": "string", "enum": ["text", "emotion", "system"], "description": "Message display type." },
+        "moodKey": { "type": "string", "description": "Optional mood key for emotion cards (0-32 chars)." },
+        "depthSeed": { "type": "number", "description": "Subtle deterministic parallax offset (-1.0 to 1.0)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["memberUids", "senderId", "text", "kind", "moodKey", "depthSeed", "createdAt"]
+    },
+    "ReactionBurst": {
+      "title": "ReactionBurst",
+      "description": "Real-time floating emotion burst synced across both partners.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized list of 1-2 couple member UIDs." },
+        "senderId": { "type": "string", "description": "UID of sender." },
+        "reactionKey": { "type": "string", "enum": ["heart", "hug", "kiss", "miss", "laugh", "movie"], "description": "Reaction burst identifier." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["memberUids", "senderId", "reactionKey", "createdAt"]
+    },
+    "MoodEntry": {
+      "title": "MoodEntry",
+      "description": "Historical mood log entry shared by the couple.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized list of 1-2 couple member UIDs." },
+        "senderId": { "type": "string", "description": "UID of sender." },
+        "moodKey": { "type": "string", "enum": ["asik", "ozledim", "mutlu", "huzurlu", "heyecanli", "sarilmak", "film_modu", "yorgun", "uzgun", "kizgin"], "description": "Mood identifier." },
+        "intensity": { "type": "integer", "description": "Mood intensity from 1 to 5." },
+        "note": { "type": "string", "description": "Optional note (0-140 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["memberUids", "senderId", "moodKey", "intensity", "note", "createdAt"]
+    },
+    "IceCandidate": {
+      "title": "IceCandidate",
+      "description": "WebRTC ICE candidate exchanged during voice call setup.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized list of 1-2 couple member UIDs." },
+        "senderId": { "type": "string", "description": "UID of sender." },
+        "callSessionId": { "type": "string", "description": "Call session identifier." },
+        "sdpMid": { "type": "string", "description": "SDP media stream identification." },
+        "sdpMLineIndex": { "type": "integer", "description": "SDP m-line index." },
+        "candidate": { "type": "string", "description": "ICE candidate string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["memberUids", "senderId", "callSessionId", "sdpMid", "sdpMLineIndex", "candidate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile document per authenticated user."
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "8-character invite code lookup for pairing a second partner."
+    },
+    "/couples/{coupleId}": {
+      "schema": { "$ref": "#/entities/CoupleRoom" },
+      "description": "Private 2-person couple room metadata."
+    },
+    "/couples/{coupleId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/MemberState" },
+      "description": "Each partner's live mood, presence, and foreground location."
+    },
+    "/couples/{coupleId}/state/{stateId}": {
+      "schema": { "$ref": "#/entities/WatchState" },
+      "description": "Singleton watch and call state documents (stateId is 'watch' or 'call')."
+    },
+    "/couples/{coupleId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages for the 3D conversation panel and watch mini-chat."
+    },
+    "/couples/{coupleId}/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/ReactionBurst" },
+      "description": "Instant floating emotion bursts synced across both screens."
+    },
+    "/couples/{coupleId}/mood_history/{entryId}": {
+      "schema": { "$ref": "#/entities/MoodEntry" },
+      "description": "Shared timeline of recent partner moods."
+    },
+    "/couples/{coupleId}/ice_candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "WebRTC ICE candidates scoped to a voice call session."
+    },
+    "/couples/{coupleId}/watch_queue/{itemId}": {
+      "schema": { "$ref": "#/entities/WatchQueueItem" },
+      "description": "Shared upcoming media queue inside the couple watch room."
+    }
+  }
+}

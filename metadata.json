@@ -1,0 +1,6 @@
+{
+  "name": "Fıstığım",
+  "description": "Çiftler için birlikte film izleme, 3 boyutlu sohbet ve sesli arama, anlık duygu paneli ve canlı konum paylaşımı uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
